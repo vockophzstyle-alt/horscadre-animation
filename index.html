@@ -34,9 +34,12 @@ p{margin:0;text-align:center;color:rgba(244,239,230,.75);max-width:60ch}
 <div class="screen"><video id="v" src="animation.mp4" poster="poster.jpg" autoplay muted loop playsinline aria-label="Animation du logo Hors Cadre"></video></div>
 <h1>Sortez du cadre.</h1>
 <p>La pièce orange apparaît seule, puis les cadres se tracent autour d’elle, se remplissent, et le nom vient compléter la signature.</p>
-<button id="r" type="button">Revoir depuis le début</button>
+<div style="display:flex;gap:12px;flex-wrap:wrap;justify-content:center"><button id="s" type="button">🔊 Activer le son</button><button id="r" type="button" style="background:transparent;color:var(--c);outline:1px solid rgba(244,239,230,.4)">Revoir depuis le début</button></div>
 </main>
 <footer><span>Animation du logo · After Effects · 10 s</span><span>Imed Amine Boulila · Collège La Cité · 2026</span></footer>
-<script>{const v=document.getElementById('v');document.getElementById('r').addEventListener('click',()=>{v.currentTime=0;v.play().catch(()=>{})});}</script>
+<script>{const v=document.getElementById('v'),s=document.getElementById('s');
+function lab(){s.textContent=v.muted?'🔊 Activer le son':'🔇 Couper le son'}
+s.addEventListener('click',()=>{if(v.muted){v.muted=false;v.currentTime=0;}else v.muted=true;v.play().catch(()=>{});lab()});
+document.getElementById('r').addEventListener('click',()=>{v.currentTime=0;v.play().catch(()=>{})});}</script>
 </body>
 </html>
