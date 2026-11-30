@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hors Cadre – Animation du logo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE sobre, au service de l'animation
+   IDEA un écran de projection dans le hall du centre d'art
+   PICTURE la vidéo du logo, grande, centrée
+   COLOUR bleu nuit #0E1026, orange #D25C26, crème #F4EFE6
+   TYPE Space Grotesk (typo de la marque); LAYOUT une colonne */
+:root{--n:#0E1026;--o:#D25C26;--c:#F4EFE6}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%}
+body{background:var(--n);color:var(--c);font:16px/1.55 "Space Grotesk",system-ui,sans-serif;display:flex;flex-direction:column;min-height:100svh}
+header,footer{padding:20px max(5vw,18px);display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap}
+header b{font-weight:700;letter-spacing:.02em}
+header span,footer{font-size:14px;color:rgba(244,239,230,.7)}
+main{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:0 max(4vw,12px);gap:22px}
+.screen{width:min(1100px,100%);aspect-ratio:16/9;position:relative;outline:1px solid rgba(244,239,230,.18);outline-offset:10px}
+video{width:100%;height:100%;display:block;background:var(--n)}
+button{font:500 16px "Space Grotesk",sans-serif;color:var(--n);background:var(--o);border:0;padding:12px 22px;min-height:44px;cursor:pointer}
+button:focus-visible{outline:2px solid var(--c);outline-offset:3px}
+h1{font-size:clamp(28px,5vw,44px);line-height:1.05;margin:0;font-weight:700;text-align:center;text-wrap:balance}
+p{margin:0;text-align:center;color:rgba(244,239,230,.75);max-width:60ch}
+</style>
+</head>
+<body>
+<header><b>HORS CADRE</b><span>Centre d’art immersif</span></header>
+<main>
+<div class="screen"><video id="v" src="animation.mp4" poster="poster.jpg" autoplay muted loop playsinline aria-label="Animation du logo Hors Cadre"></video></div>
+<h1>Sortez du cadre.</h1>
+<p>La pièce orange apparaît seule, puis les cadres se tracent autour d’elle, se remplissent, et le nom vient compléter la signature.</p>
+<button id="r" type="button">Revoir depuis le début</button>
+</main>
+<footer><span>Animation du logo · After Effects · 10 s</span><span>Imed Amine Boulila · Collège La Cité · 2026</span></footer>
+<script>{const v=document.getElementById('v');document.getElementById('r').addEventListener('click',()=>{v.currentTime=0;v.play().catch(()=>{})});}</script>
+</body>
+</html>
